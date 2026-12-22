@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\OptionController;
+use App\Http\Controllers\SchoolClassController;
 use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,12 +19,19 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('api')->name('api.')->group(function () {
         Route::apiResource('teachers', TeacherController::class)->except(['store', 'update', 'destroy']);
+        Route::apiResource('classes', SchoolClassController::class)
+            ->parameters(['classes' => 'schoolClass'])
+            ->except(['store', 'update', 'destroy']);
         Route::get('options', [OptionController::class, 'index'])->name('options');
 
         Route::middleware('role:admin')->group(function () {
             Route::post('teachers', [TeacherController::class, 'store'])->name('teachers.store');
             Route::put('teachers/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
             Route::delete('teachers/{teacher}', [TeacherController::class, 'destroy'])->name('teachers.destroy');
+
+            Route::post('classes', [SchoolClassController::class, 'store'])->name('classes.store');
+            Route::put('classes/{schoolClass}', [SchoolClassController::class, 'update'])->name('classes.update');
+            Route::delete('classes/{schoolClass}', [SchoolClassController::class, 'destroy'])->name('classes.destroy');
         });
     });
 });
