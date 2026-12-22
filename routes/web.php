@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\OptionController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SchoolClassController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
@@ -25,6 +26,9 @@ Route::middleware('auth')->group(function () {
             ->except(['store', 'update', 'destroy']);
         Route::apiResource('students', StudentController::class)->except(['store', 'update', 'destroy']);
         Route::get('options', [OptionController::class, 'index'])->name('options');
+        Route::get('reports/students-by-class', [ReportController::class, 'studentsByClass'])->name('reports.students-by-class');
+        Route::get('reports/teachers-by-class', [ReportController::class, 'teachersByClass'])->name('reports.teachers-by-class');
+        Route::get('reports/students-homeroom', [ReportController::class, 'studentsHomeroom'])->name('reports.students-homeroom');
 
         Route::middleware('role:admin')->group(function () {
             Route::post('teachers', [TeacherController::class, 'store'])->name('teachers.store');
