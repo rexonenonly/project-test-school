@@ -62,55 +62,6 @@ Password untuk semua akun demo: `password`
 
 Seeder juga menyiapkan 2 guru tambahan (`guru2@sekolah.test`, `guru3@sekolah.test`), 3 kelas (`X-A`, `X-B`, dan `XI-A` yang kosong untuk demo hapus kelas), 15 siswa aktif, dan 1 siswa nonaktif.
 
-## ERD
-
-```mermaid
-erDiagram
-    users ||--o| teachers : "hasOne"
-    teachers ||--o{ school_classes : "homeroom"
-    teachers }o--o{ school_classes : "school_class_teacher"
-    school_classes ||--o{ students : "hasMany"
-
-    users {
-        bigint id PK
-        string name
-        string email UK
-        string password
-        string role
-    }
-
-    teachers {
-        bigint id PK
-        bigint user_id FK
-        string nip UK
-        string gender
-        string phone
-    }
-
-    school_classes {
-        bigint id PK
-        string name UK
-        smallint grade_level
-        bigint homeroom_teacher_id FK
-    }
-
-    school_class_teacher {
-        bigint school_class_id PK,FK
-        bigint teacher_id PK,FK
-    }
-
-    students {
-        bigint id PK
-        string nis UK
-        string name
-        string gender
-        date birth_date
-        string address
-        string status
-        bigint school_class_id FK
-    }
-```
-
 ## Endpoint
 
 ### Web
