@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\OptionController;
 use App\Http\Controllers\SchoolClassController;
+use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,7 @@ Route::middleware('auth')->group(function () {
         Route::apiResource('classes', SchoolClassController::class)
             ->parameters(['classes' => 'schoolClass'])
             ->except(['store', 'update', 'destroy']);
+        Route::apiResource('students', StudentController::class)->except(['store', 'update', 'destroy']);
         Route::get('options', [OptionController::class, 'index'])->name('options');
 
         Route::middleware('role:admin')->group(function () {
@@ -32,6 +34,10 @@ Route::middleware('auth')->group(function () {
             Route::post('classes', [SchoolClassController::class, 'store'])->name('classes.store');
             Route::put('classes/{schoolClass}', [SchoolClassController::class, 'update'])->name('classes.update');
             Route::delete('classes/{schoolClass}', [SchoolClassController::class, 'destroy'])->name('classes.destroy');
+
+            Route::post('students', [StudentController::class, 'store'])->name('students.store');
+            Route::put('students/{student}', [StudentController::class, 'update'])->name('students.update');
+            Route::delete('students/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
         });
     });
 });
